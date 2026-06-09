@@ -1,0 +1,70 @@
+/*******************************************************************************
+ * JC3248W535C LVGL Claude Code Stub
+ *
+ * For the JC3248W535C (Guition 3.5" 320x480 AXS15231B capacitive touchscreen).
+ *
+ * A minimal starting point for building an LVGL application from scratch on
+ * this hardware.  The UI lives in a tiny ui.h / ui.cpp pair in the sketch
+ * folder that draws a simple "Hello, world!" screen.
+ *
+ * The intent is to hand this to Claude Code (or any developer) as a clean
+ * scaffold: the display, touch, and LVGL plumbing is already wired up, so you
+ * can focus on writing your own UI in ui.cpp.  Just replace the contents of
+ * ui_init() with your own widgets and grow from there.
+ *
+ * Orientation: lv_setup.begin(rotation) accepts an index (0/1/2/3) or degrees
+ * (0/90/180/270): 0 = portrait (320x480, native), 1/90 = landscape (480x320),
+ * 2/180 = portrait flipped, 3/270 = landscape flipped.  This sketch defaults to
+ * portrait; change the argument below to rotate.  Display and touch rotate
+ * together.
+ *
+ * Compatible with LVGL 9; the bundled lv_conf.h is based on LVGL 9.3.
+ *
+ * Requires the following libraries:
+ *   - chipguy_jc3248w535c_display  (display + touch driver, this library)
+ *   - lvgl 9
+ *
+ * Arduino IDE Board Settings:
+ *   - Board: "ESP32S3 Dev Module" (in Tools > Board > esp32)
+ *   - PSRAM: "OPI PSRAM"   (required, 8 MB — the framebuffer lives in PSRAM)
+ *   - Flash Size: "16MB (128Mb)"
+ *   - USB CDC On Boot: Enabled (so Serial works over USB)
+ *
+ ******************************************************************************/
+
+// The bundled lv_conf.h is based on LVGL 9.3 (LVGL 9 compatible).
+// It's important for the config and library versions to be compatible.
+#include "lv_conf.h"
+#include "lvgl.h"
+#include "lv_setup.hpp"
+
+// Fonts
+// The Montserrat font is built into LVGL in multiple sizes, each size takes up memory.
+// We enable the 14 point font as a default font.
+#define LV_FONT_MONTSERRAT_14 1
+// Need other sizes?  You'll know if you see compiler errors after trying to
+// use them.  Just edit lv_conf.h where FONTs are turned off (0) and turn them on (1).
+
+// The UI for this example lives in ui.h / ui.cpp in this sketch folder.
+// It is a hand-written "Hello, world!" screen meant as a starting point.
+// Build your own application by editing ui_init() in ui.cpp.
+#include "ui.h"
+
+void setup() {
+    Serial.begin(115200);
+
+    // Initialize display, touch, and LVGL.  Defaults to portrait; pass a
+    // rotation to change it (0/180 = portrait, 90/270 = landscape; see header).
+    lv_setup.begin();
+    Serial.printf("LVGL initialized with %dx%d touchscreen\n",
+                  lv_setup.width(), lv_setup.height());
+
+    // Start the application's own setup.
+    ui_init();
+}
+
+void loop() {
+    // Give loop control to LVGL objects created by the application.
+    lv_timer_handler();
+    delay(5);
+}
